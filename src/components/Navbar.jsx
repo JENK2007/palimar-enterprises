@@ -33,8 +33,8 @@ export default function Navbar() {
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? 'glass-strong border-b border-blue-500/10 py-3'
-            : 'bg-transparent py-5'
+            ? 'glass-strong border-b border-blue-500/10 py-2.5'
+            : 'bg-transparent py-3.5 sm:py-4'
         }`}
         style={scrolled ? {
           background: 'rgba(10,15,30,0.95)',
@@ -42,7 +42,7 @@ export default function Navbar() {
           WebkitBackdropFilter: 'blur(12px)',
         } : {}}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             {/* Logo */}
             <button onClick={() => scrollTo('#home')} className="focus:outline-none">
@@ -64,13 +64,13 @@ export default function Navbar() {
             </div>
 
             {/* Action icons + hamburger */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
               {/* WhatsApp */}
               <a
                 href="https://wa.me/917019397459"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center w-9 h-9 rounded-full border transition-all duration-300 group"
+                className="flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border transition-all duration-300 group"
                 style={{
                   borderColor: 'rgba(224,120,32,0.3)',
                   background: 'rgba(224,120,32,0.05)',
@@ -90,7 +90,7 @@ export default function Navbar() {
               {/* Call */}
               <a
                 href="tel:+917019397459"
-                className="flex items-center justify-center w-9 h-9 rounded-full border transition-all duration-300 group"
+                className="flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border transition-all duration-300 group"
                 style={{
                   borderColor: 'rgba(224,120,32,0.3)',
                   background: 'rgba(224,120,32,0.05)',
@@ -110,7 +110,8 @@ export default function Navbar() {
               {/* Hamburger */}
               <button
                 onClick={() => setMenuOpen(!menuOpen)}
-                className="md:hidden flex items-center justify-center w-9 h-9 rounded-full border transition-all duration-300"
+                aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+                className="md:hidden flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border transition-all duration-300"
                 style={{
                   borderColor: 'rgba(224,120,32,0.3)',
                   background: 'rgba(224,120,32,0.05)',
@@ -130,18 +131,18 @@ export default function Navbar() {
         }`}
         style={{ background: 'rgba(10,15,30,0.97)', backdropFilter: 'blur(12px)' }}
       >
-        <div className="flex flex-col items-center justify-center h-full gap-10">
+        <div className="flex flex-col items-center justify-center h-full gap-8 px-6">
           {navLinks.map((link, i) => (
             <button
               key={link.href}
               onClick={() => scrollTo(link.href)}
-              className="font-display text-3xl font-light tracking-widest gold-text-static hover:opacity-80 transition-opacity"
+              className="font-display text-2xl sm:text-3xl font-light tracking-widest gold-text-static hover:opacity-80 transition-opacity"
               style={{ animationDelay: `${i * 0.1}s` }}
             >
               {link.label}
             </button>
           ))}
-          <div className="flex items-center gap-6 mt-6">
+          <div className="flex flex-wrap items-center justify-center gap-4 mt-4">
             <a href="https://wa.me/917019397459" target="_blank" rel="noopener noreferrer"
               className="flex items-center gap-2 px-5 py-3 rounded-full border font-body text-sm tracking-widest transition-all"
               style={{

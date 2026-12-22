@@ -2,14 +2,14 @@ import React from 'react'
 
 export default function Logo({ size = 'md' }) {
   const sizes = {
-    sm: { container: 'w-10 h-10', text: 'text-sm', name: 'text-lg' },
-    md: { container: 'w-12 h-12', text: 'text-base', name: 'text-xl' },
-    lg: { container: 'w-16 h-16', text: 'text-xl', name: 'text-2xl' },
+    sm: { container: 'w-8 h-8 sm:w-9 sm:h-9', text: 'text-xs sm:text-sm', name: 'text-base sm:text-lg' },
+    md: { container: 'w-9 h-9 sm:w-11 sm:h-11', text: 'text-sm sm:text-base', name: 'text-base sm:text-xl' },
+    lg: { container: 'w-12 h-12 sm:w-16 sm:h-16', text: 'text-lg sm:text-xl', name: 'text-xl sm:text-2xl' },
   }
   const s = sizes[size] || sizes.md
 
   return (
-    <div className="flex items-center gap-3 select-none">
+    <div className="flex items-center gap-2 sm:gap-3 select-none">
       {/* Emblem */}
       <div className={`${s.container} relative flex items-center justify-center flex-shrink-0`}>
         <div className="absolute inset-0 rounded-sm border rotate-45 transform" style={{ borderColor: 'rgba(224,120,32,0.4)' }} />

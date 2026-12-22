@@ -80,8 +80,8 @@ export default function Reviews() {
     setCurrent((p) => (p + 1) % total)
   }
 
-  const getVisible = () => {
-    return Array.from({ length: visibleCount }, (_, i) => reviews[(current + i) % total])
+  const getVisible = (count = visibleCount) => {
+    return Array.from({ length: count }, (_, i) => reviews[(current + i) % total])
   }
 
   return (
@@ -91,14 +91,14 @@ export default function Reviews() {
         style={{ background: 'linear-gradient(90deg, transparent, rgba(224,120,32,0.2), transparent)' }} />
 
       {/* Background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] opacity-5 pointer-events-none"
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] opacity-5 pointer-events-none"
         style={{ background: 'radial-gradient(ellipse, rgba(224,120,32,1) 0%, transparent 70%)' }} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" ref={ref}>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" ref={ref}>
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={visible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.6 }}
         >
           <SectionHeader
             eyebrow="Client Testimonials"
@@ -107,14 +107,30 @@ export default function Reviews() {
           />
         </motion.div>
 
-        {/* Desktop grid */}
-        <div className="hidden md:grid grid-cols-3 gap-6">
-          {getVisible().map((review, i) => (
+        {/* Desktop 3-column grid */}
+        <div className="hidden lg:grid grid-cols-3 gap-5 items-stretch">
+          {getVisible(3).map((review, i) => (
             <motion.div
               key={`${review.name}-${current}`}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
+              transition={{ duration: 0.4, delay: i * 0.08 }}
+              className="h-full"
+            >
+              <ReviewCard review={review} />
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Tablet 2-column grid */}
+        <div className="hidden md:grid lg:hidden grid-cols-2 gap-4 items-stretch">
+          {getVisible(2).map((review, i) => (
+            <motion.div
+              key={`${review.name}-${current}`}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: i * 0.08 }}
+              className="h-full"
             >
               <ReviewCard review={review} />
             </motion.div>
@@ -125,29 +141,30 @@ export default function Reviews() {
         <div className="md:hidden">
           <motion.div
             key={current}
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.35 }}
           >
             <ReviewCard review={reviews[current]} />
           </motion.div>
         </div>
 
         {/* Controls */}
-        <div className="flex items-center justify-center gap-6 mt-10">
-          <button onClick={prev}
-            className="w-10 h-10 rounded-lg border border-blue-500/30 flex items-center justify-center text-blue-500/60 hover:text-blue-400 hover:border-blue-500/60 hover:bg-blue-500/10 transition-all duration-300">
-            <ChevronLeft size={18} />
+        <div className="flex items-center justify-center gap-5 mt-7">
+          <button onClick={prev} aria-label="Previous review"
+            className="w-9 h-9 rounded-lg border border-blue-500/30 flex items-center justify-center text-blue-500/60 hover:text-blue-400 hover:border-blue-500/60 hover:bg-blue-500/10 transition-all duration-300">
+            <ChevronLeft size={16} />
           </button>
 
           <div className="flex gap-2">
             {reviews.map((_, i) => (
               <button
                 key={i}
+                aria-label={`Show review ${i + 1}`}
                 onClick={() => { setAutoplay(false); setCurrent(i) }}
                 className="transition-all duration-300"
                 style={{
-                  width: i === current ? '24px' : '6px',
+                  width: i === current ? '22px' : '6px',
                   height: '6px',
                   borderRadius: '3px',
                   background: i === current
@@ -158,9 +175,9 @@ export default function Reviews() {
             ))}
           </div>
 
-          <button onClick={next}
-            className="w-10 h-10 rounded-lg border border-blue-500/30 flex items-center justify-center text-blue-500/60 hover:text-blue-400 hover:border-blue-500/60 hover:bg-blue-500/10 transition-all duration-300">
-            <ChevronRight size={18} />
+          <button onClick={next} aria-label="Next review"
+            className="w-9 h-9 rounded-lg border border-blue-500/30 flex items-center justify-center text-blue-500/60 hover:text-blue-400 hover:border-blue-500/60 hover:bg-blue-500/10 transition-all duration-300">
+            <ChevronRight size={16} />
           </button>
         </div>
 
@@ -168,10 +185,10 @@ export default function Reviews() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={visible ? { opacity: 1 } : {}}
-          transition={{ delay: 0.5 }}
-          className="text-center mt-8"
+          transition={{ delay: 0.4 }}
+          className="text-center mt-5"
         >
-          <span className="font-mono text-[10px] tracking-[0.3em] text-white/20 uppercase">
+          <span className="font-mono text-[9px] tracking-[0.25em] text-white/25 uppercase">
             ✦ Google Reviews Integration Ready ✦
           </span>
         </motion.div>
@@ -182,59 +199,55 @@ export default function Reviews() {
 
 function ReviewCard({ review }) {
   return (
-    <div className="rounded-lg p-7 h-full flex flex-col transition-all duration-300 hover:-translate-y-1 group"
+    <div className="rounded-xl p-5 h-full flex flex-col transition-all duration-300 hover:-translate-y-0.5 group"
       style={{
         background: 'rgba(255,255,255,0.02)',
-        border: '1px solid rgba(224,120,32,0.1)',
+        border: '1px solid rgba(224,120,32,0.12)',
         backdropFilter: 'blur(10px)',
       }}
       onMouseEnter={e => {
-        e.currentTarget.style.background = 'rgba(224,120,32,0.03)'
-        e.currentTarget.style.borderColor = 'rgba(224,120,32,0.2)'
+        e.currentTarget.style.background = 'rgba(224,120,32,0.035)'
+        e.currentTarget.style.borderColor = 'rgba(224,120,32,0.24)'
       }}
       onMouseLeave={e => {
         e.currentTarget.style.background = 'rgba(255,255,255,0.02)'
-        e.currentTarget.style.borderColor = 'rgba(224,120,32,0.1)'
+        e.currentTarget.style.borderColor = 'rgba(224,120,32,0.12)'
       }}
     >
-      {/* Quote icon */}
-      <div className="mb-5">
-        <Quote size={24} className="text-blue-500/20 group-hover:text-blue-500/40 transition-colors" />
-      </div>
-
-      {/* Stars */}
-      <div className="flex gap-1 mb-4">
-        {Array.from({ length: review.rating }).map((_, i) => (
-          <Star key={i} size={13} className="text-blue-400 fill-blue-400" />
-        ))}
+      {/* Top row: Stars + Quote icon */}
+      <div className="flex items-center justify-between mb-3">
+        <div className="flex gap-1">
+          {Array.from({ length: review.rating }).map((_, i) => (
+            <Star key={i} size={12} className="text-blue-400 fill-blue-400" />
+          ))}
+        </div>
+        <Quote size={18} className="text-blue-500/20 group-hover:text-blue-500/40 transition-colors" />
       </div>
 
       {/* Text */}
-      <p className="font-body font-light text-white/50 text-sm leading-relaxed flex-1 mb-6 group-hover:text-white/65 transition-colors">
+      <p className="font-body font-light text-white/55 text-[13px] leading-relaxed flex-1 mb-4 group-hover:text-white/70 transition-colors">
         "{review.text}"
       </p>
 
-      {/* Service tag */}
-      <div className="mb-4">
-        <span className="font-mono text-[9px] tracking-[0.3em] text-blue-500/40 uppercase bg-blue-500/5 px-3 py-1 rounded-lg border border-blue-500/10">
+      {/* Author + service tag */}
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-blue-500/10">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-body font-medium flex-shrink-0"
+            style={{
+              background: 'linear-gradient(135deg, rgba(224,120,32,0.2), rgba(245,166,35,0.1))',
+              border: '1px solid rgba(224,120,32,0.2)',
+              color: '#e07820',
+            }}>
+            {review.initials}
+          </div>
+          <div className="min-w-0">
+            <div className="font-body font-medium text-[13px] text-white/85 truncate">{review.name}</div>
+            <div className="font-mono text-[9px] tracking-wider text-white/30 truncate">{review.location}</div>
+          </div>
+        </div>
+        <span className="font-mono text-[8px] tracking-[0.15em] text-blue-400/60 uppercase bg-blue-500/5 px-2 py-0.5 rounded border border-blue-500/10 whitespace-nowrap shrink-0">
           {review.service}
         </span>
-      </div>
-
-      {/* Author */}
-      <div className="flex items-center gap-3 pt-4 border-t border-blue-500/10">
-        <div className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-body font-medium flex-shrink-0"
-          style={{
-            background: 'linear-gradient(135deg, rgba(224,120,32,0.2), rgba(245,166,35,0.1))',
-            border: '1px solid rgba(224,120,32,0.2)',
-            color: '#e07820',
-          }}>
-          {review.initials}
-        </div>
-        <div>
-          <div className="font-body font-medium text-sm text-white/80">{review.name}</div>
-          <div className="font-mono text-[9px] tracking-widest text-white/25">{review.location}</div>
-        </div>
       </div>
     </div>
   )

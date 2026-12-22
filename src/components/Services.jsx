@@ -76,12 +76,12 @@ export default function Services() {
       <div className="absolute top-0 left-0 right-0 h-px"
         style={{ background: 'linear-gradient(90deg, transparent, rgba(224,120,32,0.4), transparent)' }} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div ref={ref}>
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={visible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.6 }}
           >
             <SectionHeader
               eyebrow="What We Offer"
@@ -90,7 +90,7 @@ export default function Services() {
             />
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch">
             {services.map((service, i) => (
               <ServiceCard key={service.title} service={service} index={i} visible={visible} />
             ))}
@@ -112,89 +112,88 @@ function ServiceCard({ service, index, visible }) {
   return (
     <motion.button
       type="button"
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 24 }}
       animate={visible ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.7, delay: index * 0.1 }}
+      transition={{ duration: 0.5, delay: index * 0.05 }}
       onClick={openEnquiry}
-      className="group relative flex h-full min-h-[23rem] w-full flex-col rounded-2xl p-7 text-left cursor-pointer overflow-hidden transition-all duration-500 hover:-translate-y-1"
+      className="group relative flex h-full w-full flex-col rounded-xl p-4 sm:p-5 text-left cursor-pointer overflow-hidden transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-1 focus-visible:ring-blue-400"
       style={{
         background: 'rgba(255,255,255,0.02)',
-        border: '1px solid rgba(224,120,32,0.2)',
+        border: '1px solid rgba(224,120,32,0.18)',
         backdropFilter: 'blur(10px)',
       }}
       onMouseEnter={e => {
-        e.currentTarget.style.background = 'rgba(224,120,32,0.04)'
-        e.currentTarget.style.borderColor = 'rgba(224,120,32,0.25)'
-        e.currentTarget.style.boxShadow = '0 8px 40px rgba(224,120,32,0.1), 0 0 0 1px rgba(224,120,32,0.1)'
+        e.currentTarget.style.background = 'rgba(224,120,32,0.045)'
+        e.currentTarget.style.borderColor = 'rgba(224,120,32,0.32)'
+        e.currentTarget.style.boxShadow = '0 6px 28px rgba(224,120,32,0.1)'
       }}
       onMouseLeave={e => {
         e.currentTarget.style.background = 'rgba(255,255,255,0.02)'
-        e.currentTarget.style.borderColor = 'rgba(224,120,32,0.2)'
+        e.currentTarget.style.borderColor = 'rgba(224,120,32,0.18)'
         e.currentTarget.style.boxShadow = 'none'
       }}
     >
       {/* Corner accent */}
-      <div className="absolute top-0 right-0 w-16 h-16 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+      <div className="absolute top-0 right-0 w-14 h-14 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
         style={{
-          background: 'radial-gradient(circle at top right, rgba(224,120,32,0.1) 0%, transparent 70%)',
+          background: 'radial-gradient(circle at top right, rgba(224,120,32,0.12) 0%, transparent 70%)',
         }}
       />
 
-      {/* Icon */}
-      <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-110"
-        style={{
-          background: 'rgba(224,120,32,0.08)',
-          border: '1px solid rgba(224,120,32,0.15)',
-        }}
-      >
-        {service.title === 'BOB BC Point' ? (
-          <div style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            lineHeight: 1,
-          }}>
-            <span style={{
-              fontSize: '13px',
-              fontWeight: '800',
-              color: '#e07820',
-              fontFamily: 'serif',
-              letterSpacing: '1px',
-            }}>BOB</span>
-            <span style={{
-              fontSize: '6px',
-              color: 'rgba(224,120,32,0.5)',
-              letterSpacing: '1px',
-              fontFamily: 'sans-serif',
-              marginTop: '2px',
-            }}>BANK</span>
-          </div>
-        ) : (
-          <Icon size={22} className="text-blue-500 group-hover:text-blue-300 transition-colors" />
-        )}
-      </div>
+      {/* Consistent header row: Icon + Tag */}
+      <div className="flex items-center justify-between gap-3 mb-3.5">
+        <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105"
+          style={{
+            background: 'rgba(224,120,32,0.08)',
+            border: '1px solid rgba(224,120,32,0.18)',
+          }}
+        >
+          {service.title === 'BOB BC Point' ? (
+            <div style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              lineHeight: 1,
+            }}>
+              <span style={{
+                fontSize: '11px',
+                fontWeight: '800',
+                color: '#e07820',
+                fontFamily: 'serif',
+                letterSpacing: '0.5px',
+              }}>BOB</span>
+              <span style={{
+                fontSize: '5.5px',
+                color: 'rgba(224,120,32,0.6)',
+                letterSpacing: '0.8px',
+                fontFamily: 'sans-serif',
+                marginTop: '1px',
+              }}>BANK</span>
+            </div>
+          ) : (
+            <Icon size={18} className="text-blue-500 group-hover:text-blue-300 transition-colors" />
+          )}
+        </div>
 
-      {/* Tag */}
-      <div className="mb-3">
-        <span className="font-mono text-[9px] tracking-[0.4em] text-blue-500/40 uppercase">
+        <span className="font-mono text-[8.5px] sm:text-[9px] tracking-[0.14em] sm:tracking-[0.18em] text-blue-400/70 uppercase px-2 py-1 rounded-md border border-blue-500/15 bg-blue-500/5 whitespace-nowrap">
           {service.tag}
         </span>
       </div>
 
       {/* Title */}
-      <h3 className="font-display font-semibold text-white text-xl mb-3 group-hover:text-blue-100 transition-colors duration-300">
+      <h3 className="font-display font-semibold text-white text-[15px] sm:text-base leading-snug mb-1.5 group-hover:text-blue-100 transition-colors duration-300">
         {service.title}
       </h3>
 
       {/* Description */}
-      <p className="font-body font-light text-white/40 text-sm leading-relaxed group-hover:text-white/55 transition-colors duration-300 flex-1">
+      <p className="font-body font-light text-white/45 text-[13px] leading-[1.5] group-hover:text-white/60 transition-colors duration-300 flex-1">
         {service.description}
       </p>
 
-      {/* Bottom line */}
-      <div className="mt-6 h-px w-0 group-hover:w-full transition-all duration-500"
-        style={{ background: 'linear-gradient(90deg, rgba(224,120,32,0.5), transparent)' }} />
+      {/* Bottom accent line (absolute so it doesn't add vertical height) */}
+      <div className="absolute bottom-0 left-0 h-[2px] w-0 group-hover:w-full transition-all duration-500 pointer-events-none"
+        style={{ background: 'linear-gradient(90deg, rgba(224,120,32,0.65), transparent)' }} />
     </motion.button>
   )
 }

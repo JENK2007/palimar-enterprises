@@ -28,15 +28,15 @@ export default function Footer() {
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] opacity-[0.04] pointer-events-none"
         style={{ background: 'radial-gradient(ellipse, rgba(224,120,32,1) 0%, transparent 70%)' }} />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12 pb-6">
         {/* Main footer grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 mb-8 sm:mb-10">
           {/* Brand column */}
           <div className="lg:col-span-1">
-            <div className="mb-6">
+            <div className="mb-4">
               <Logo size="md" />
             </div>
-            <p className="font-body font-light text-white/35 text-sm leading-relaxed mb-6">
+            <p className="font-body font-light text-white/40 text-[13px] leading-relaxed mb-4">
               Your trusted one-stop destination for travel, government ID, insurance, digital, and financial services in Bengaluru.
             </p>
             {/* Social / Action row */}
@@ -95,7 +95,7 @@ export default function Footer() {
           {/* Quick Links */}
           <div>
             <FooterHeading>Quick Links</FooterHeading>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-2">
               {[
                 { label: 'Home', id: '#home' },
                 { label: 'Our Services', id: '#services' },
@@ -105,7 +105,7 @@ export default function Footer() {
                 <li key={link.id}>
                   <button
                     onClick={() => scrollTo(link.id)}
-                    className="font-body font-light text-white/35 text-sm transition-colors duration-300 flex items-center gap-2 group"
+                    className="font-body font-light text-[13px] transition-colors duration-300 flex items-center gap-2 group"
                     style={{
                       color: 'rgba(255,255,255,0.35)',
                     }}
@@ -132,7 +132,7 @@ export default function Footer() {
           {/* Services */}
           <div>
             <FooterHeading>Our Services</FooterHeading>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-2">
               {[
                 'Money Transfer & Withdrawal',
                 'PAN & Aadhaar Services',
@@ -150,7 +150,7 @@ export default function Footer() {
                       window.dispatchEvent(new CustomEvent('palimar-enquiry', { detail: s }))
                       scrollTo('#contact')
                     }}
-                    className="font-body font-light text-white/35 text-sm transition-colors duration-300 flex items-center gap-2 group text-left"
+                    className="font-body font-light text-[13px] transition-colors duration-300 flex items-center gap-2 group text-left"
                     style={{
                       color: 'rgba(255,255,255,0.35)',
                     }}
@@ -223,11 +223,11 @@ export default function Footer() {
         </div>
 
         {/* Divider */}
-        <div className="h-px mb-8"
+        <div className="h-px mb-5"
           style={{ background: 'linear-gradient(90deg, transparent, rgba(224,120,32,0.2), transparent)' }} />
 
         {/* Bottom row */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">
           <p className="font-mono text-[10px] tracking-[0.25em] text-white/20 uppercase">
             © {year} Palimar Enterprises. All rights reserved.
           </p>

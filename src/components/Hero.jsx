@@ -17,13 +17,12 @@ export default function Hero() {
   }
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden"
+    <section id="home" className="relative min-h-[80svh] sm:min-h-[84svh] flex items-center justify-center overflow-hidden py-24 sm:py-28 pb-16 sm:pb-20 bg-scroll md:bg-fixed"
       style={{
         backgroundColor: '#0f0c02',
         backgroundImage: 'url(\'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80\')',
         backgroundSize: 'cover',
         backgroundPosition: 'center center',
-        backgroundAttachment: 'fixed',
       }}>
       {/* Dark overlay */}
       <div className="bg-overlay" style={{
@@ -116,32 +115,32 @@ export default function Hero() {
         style={{ background: 'linear-gradient(180deg, transparent, #e07820, transparent)', zIndex: 2 }} />
 
       {/* Main content */}
-      <div className="relative z-10 text-center px-4 sm:px-8 max-w-6xl mx-auto pt-24" style={{ zIndex: 3 }}>
+      <div className="relative z-10 text-center px-4 sm:px-8 max-w-5xl mx-auto" style={{ zIndex: 3 }}>
         {/* Eyebrow */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="flex items-center justify-center gap-4 mb-8"
+          transition={{ duration: 0.7, delay: 0.15 }}
+          className="flex items-center justify-center gap-3 sm:gap-4 mb-4 sm:mb-5"
         >
-          <div className="w-12 h-px" style={{ background: 'rgba(224,120,32,0.5)' }} />
-          <span className="font-mono text-[11px] tracking-[0.5em] uppercase" style={{ color: 'rgba(224,120,32,0.7)' }}>
+          <div className="w-8 sm:w-12 h-px" style={{ background: 'rgba(224,120,32,0.5)' }} />
+          <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.35em] sm:tracking-[0.45em] uppercase" style={{ color: 'rgba(224,120,32,0.75)' }}>
             Est. Premium Services
           </span>
-          <div className="w-12 h-px" style={{ background: 'rgba(224,120,32,0.5)' }} />
+          <div className="w-8 sm:w-12 h-px" style={{ background: 'rgba(224,120,32,0.5)' }} />
         </motion.div>
 
         {/* Main title */}
         <motion.h1
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.4 }}
-          className="font-display font-semibold leading-none mb-6"
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="font-display font-semibold leading-none mb-4"
           style={{
-            fontSize: 'clamp(2.5rem, 8vw, 7.5rem)',
+            fontSize: 'clamp(2.2rem, 6.5vw, 5.25rem)',
             fontFamily: "'Cinzel', serif",
             fontWeight: 700,
-            letterSpacing: '0.18em',
+            letterSpacing: '0.16em',
             textTransform: 'uppercase',
             background: 'linear-gradient(135deg, #c9650a 0%, #e07820 30%, #f5a623 55%, #ffd97e 75%, #e07820 100%)',
             WebkitBackgroundClip: 'text',
@@ -150,7 +149,7 @@ export default function Hero() {
           }}
         >
           <span className="block">PALIMAR</span>
-          <span className="block" style={{ fontSize: 'clamp(1rem, 3.5vw, 3rem)' }}>
+          <span className="block" style={{ fontSize: 'clamp(0.95rem, 2.6vw, 2.15rem)' }}>
             ENTERPRISES
           </span>
         </motion.h1>
@@ -159,27 +158,27 @@ export default function Hero() {
         <motion.div
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="flex items-center justify-center gap-4 my-8"
+          transition={{ duration: 0.7, delay: 0.55 }}
+          className="flex items-center justify-center gap-3 my-5 sm:my-6"
         >
-          <div className="flex-1 max-w-[120px] h-px"
+          <div className="flex-1 max-w-[100px] h-px"
             style={{ background: 'linear-gradient(90deg, transparent, rgba(224,120,32,0.6))' }} />
           <div className="w-1.5 h-1.5 rounded-full" style={{ background: '#e07820' }} />
-          <div className="flex-1 max-w-[120px] h-px"
+          <div className="flex-1 max-w-[100px] h-px"
             style={{ background: 'linear-gradient(90deg, rgba(224,120,32,0.6), transparent)' }} />
         </motion.div>
 
         {/* Subtitle */}
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1 }}
-          className="font-body font-light text-white/60 tracking-[0.15em] uppercase mb-12"
+          transition={{ duration: 0.7, delay: 0.7 }}
+          className="font-body font-light text-white/60 uppercase mb-7 sm:mb-8 max-w-2xl mx-auto"
           style={{
-            fontSize: 'clamp(0.75rem, 2vw, 1rem)',
+            fontSize: 'clamp(0.7rem, 1.6vw, 0.92rem)',
             fontFamily: "'DM Sans', sans-serif",
-            letterSpacing: '0.22em',
-            color: 'rgba(245, 166, 35, 0.80)',
+            letterSpacing: '0.18em',
+            color: 'rgba(245, 166, 35, 0.85)',
             textShadow: '0 0 20px rgba(224, 120, 32, 0.2)',
           }}
         >
@@ -188,21 +187,21 @@ export default function Hero() {
 
         {/* CTAs */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.2 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
+          transition={{ duration: 0.7, delay: 0.85 }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-xs sm:max-w-none mx-auto"
         >
           <a
             href="https://wa.me/917019397459"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2.5 px-8 py-4 rounded-lg font-body font-medium tracking-widest text-sm uppercase transition-all duration-300 hover:scale-105"
+            className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-7 py-3 sm:py-3.5 rounded-lg font-body font-medium tracking-widest text-xs sm:text-sm uppercase transition-all duration-300 hover:scale-105"
             style={{
               background: 'linear-gradient(135deg, #c9650a 0%, #e07820 50%, #f5a623 100%)',
               backgroundSize: '200% auto',
               color: '#ffffff',
-              boxShadow: '0 4px 30px rgba(224,120,32,0.35)',
+              boxShadow: '0 4px 24px rgba(224,120,32,0.35)',
             }}
             onMouseEnter={e => e.currentTarget.style.backgroundPosition = 'right center'}
             onMouseLeave={e => e.currentTarget.style.backgroundPosition = 'left center'}
@@ -212,7 +211,7 @@ export default function Hero() {
           </a>
           <button
             onClick={() => scrollTo('#services')}
-            className="flex items-center gap-2.5 px-8 py-4 rounded-lg font-body font-light tracking-widest text-sm uppercase border transition-all duration-300 hover:scale-105"
+            className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-7 py-3 sm:py-3.5 rounded-lg font-body font-light tracking-widest text-xs sm:text-sm uppercase border transition-all duration-300 hover:scale-105"
             style={{
               borderColor: 'rgba(224,120,32,0.4)',
               color: '#e07820',
@@ -232,22 +231,22 @@ export default function Hero() {
 
         {/* Stats row */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.4 }}
-          className="flex items-center justify-center gap-8 sm:gap-16 mt-20"
+          transition={{ duration: 0.7, delay: 1 }}
+          className="flex items-center justify-center flex-wrap gap-6 sm:gap-12 mt-10 sm:mt-12"
         >
           {[
             { value: '10+', label: 'Years Experience' },
             { value: '5000+', label: 'Happy Clients' },
             { value: '9', label: 'Core Services' },
           ].map((stat) => (
-            <div key={stat.label} className="text-center">
-              <div className="font-display font-semibold gold-text-static"
-                style={{ fontSize: 'clamp(1.5rem, 3.5vw, 2.5rem)', color: '#f5a623', fontFamily: "'Rajdhani', sans-serif", fontWeight: 700 }}>
+            <div key={stat.label} className="text-center min-w-[85px]">
+              <div className="font-display font-semibold gold-text-static leading-none"
+                style={{ fontSize: 'clamp(1.35rem, 2.8vw, 2rem)', color: '#f5a623', fontFamily: "'Rajdhani', sans-serif", fontWeight: 700 }}>
                 {stat.value}
               </div>
-              <div className="font-mono text-[10px] tracking-[0.1em] text-[#cd8824] uppercase mt-1">
+              <div className="font-mono text-[9px] sm:text-[10px] tracking-[0.12em] text-[#cd8824] uppercase mt-1.5">
                 {stat.label}
               </div>
             </div>
@@ -257,31 +256,24 @@ export default function Hero() {
 
       {/* Scroll indicator */}
       <motion.button
+        type="button"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 2 }}
+        transition={{ delay: 1.4 }}
         onClick={() => scrollTo('#services')}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-[25]"
+        aria-label="Scroll to services"
+        className="hidden sm:flex absolute bottom-5 left-1/2 -translate-x-1/2 flex-col items-center gap-1 z-[25] transition-opacity hover:opacity-100 opacity-80"
         style={{
-          position: 'absolute',
-          zIndex: 25,
-          pointerEvents: 'auto',
-          opacity: 1,
-          visibility: 'visible',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: '8px',
           color: 'rgba(224, 120, 32, 0.8)',
           fontFamily: "'DM Sans', sans-serif",
-          fontSize: '0.75rem',
+          fontSize: '0.7rem',
           letterSpacing: '0.2em',
           textTransform: 'uppercase',
           textShadow: '0 0 15px rgba(224, 120, 32, 0.3)',
         }}
       >
-        <span className="font-mono text-[9px] tracking-[0.4em] uppercase">Scroll</span>
-        <ChevronDown size={16} className="animate-bounce" style={{ color: 'rgba(59, 130, 246, 0.7)' }} />
+        <span className="font-mono text-[9px] tracking-[0.35em] uppercase">Scroll</span>
+        <ChevronDown size={15} className="animate-bounce" style={{ color: 'rgba(224, 120, 32, 0.75)' }} />
       </motion.button>
     </section>
   )

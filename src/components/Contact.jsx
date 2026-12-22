@@ -74,11 +74,11 @@ export default function Contact() {
       <div className="absolute bottom-0 right-0 w-[500px] h-[500px] opacity-[0.03] pointer-events-none"
         style={{ background: 'radial-gradient(circle, rgba(224,120,32,1) 0%, transparent 70%)' }} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" ref={ref}>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" ref={ref}>
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={visible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.6 }}
         >
           <SectionHeader
             eyebrow="Get In Touch"
@@ -87,13 +87,13 @@ export default function Contact() {
           />
         </motion.div>
 
-        <div className="grid lg:grid-cols-5 gap-10 lg:gap-16">
+        <div className="grid lg:grid-cols-5 gap-6 lg:gap-10 items-start">
           {/* Info panel */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: -24 }}
             animate={visible ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="lg:col-span-2 flex flex-col gap-6"
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="lg:col-span-2 flex flex-col gap-3"
           >
             <ContactInfoCard
               icon={MapPin}
@@ -133,12 +133,12 @@ export default function Contact() {
             />
 
             {/* Quick action buttons */}
-            <div className="flex gap-3 mt-2">
+            <div className="flex flex-col sm:flex-row gap-3 mt-1">
               <a
                 href="https://wa.me/917019397459"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-lg font-body font-medium text-sm tracking-widest uppercase transition-all duration-300 hover:scale-105"
+                className="flex-1 flex items-center justify-center gap-2 py-3 rounded-lg font-body font-medium text-xs sm:text-sm tracking-widest uppercase transition-all duration-300 hover:scale-[1.02]"
                 style={{
                   background: 'linear-gradient(135deg, #c9650a 0%, #e07820 50%, #f5a623 100%)',
                   color: '#ffffff',
@@ -149,7 +149,7 @@ export default function Contact() {
               </a>
               <a
                 href="tel:+917019397459"
-                className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-lg font-body font-light text-sm tracking-widest uppercase border transition-all duration-300 hover:scale-105"
+                className="flex-1 flex items-center justify-center gap-2 py-3 rounded-lg font-body font-light text-xs sm:text-sm tracking-widest uppercase border transition-all duration-300 hover:scale-[1.02]"
                 style={{
                   borderColor: 'rgba(224,120,32,0.4)',
                   color: '#e07820',
@@ -170,26 +170,26 @@ export default function Contact() {
 
           {/* Form */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 24 }}
             animate={visible ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.25 }}
             className="lg:col-span-3"
           >
-            <div className="rounded-lg p-8 sm:p-10"
+            <div className="rounded-xl p-5 sm:p-7"
               style={{
                 background: 'rgba(255,255,255,0.02)',
                 border: '1px solid rgba(224,120,32,0.12)',
                 backdropFilter: 'blur(12px)',
               }}>
               {/* Form eyebrow */}
-              <div className="flex items-center gap-3 mb-8">
+              <div className="flex items-center gap-3 mb-5">
                 <div className="w-5 h-px" style={{ background: 'rgba(224,120,32,0.5)' }} />
-                <span className="font-mono text-[10px] tracking-[0.4em] uppercase" style={{ color: 'rgba(224,120,32,0.5)' }}>
+                <span className="font-mono text-[10px] tracking-[0.35em] uppercase" style={{ color: 'rgba(224,120,32,0.55)' }}>
                   Send an Inquiry
                 </span>
               </div>
 
-              <div className="flex flex-col gap-5">
+              <div className="flex flex-col gap-4">
                 {/* Name */}
                 <FormField label="Full Name" error={errors.name}>
                   <input
@@ -197,7 +197,7 @@ export default function Contact() {
                     placeholder="Your full name"
                     value={form.name}
                     onChange={e => handleChange('name', e.target.value)}
-                    className="luxury-input w-full rounded-xl px-5 py-4 text-sm"
+                    className="luxury-input w-full rounded-lg px-4 py-3 text-sm"
                   />
                 </FormField>
 
@@ -206,7 +206,7 @@ export default function Contact() {
                   <select
                     value={form.service}
                     onChange={e => handleChange('service', e.target.value)}
-                    className="luxury-input w-full rounded-xl px-5 py-4 text-sm appearance-none cursor-pointer"
+                    className="luxury-input w-full rounded-lg px-4 py-3 text-sm appearance-none cursor-pointer"
                   >
                     <option value="">Select a service…</option>
                     {services.map(s => (
@@ -219,17 +219,17 @@ export default function Contact() {
                 <FormField label="Your Message" error={errors.message}>
                   <textarea
                     placeholder="Tell us how we can help you…"
-                    rows={5}
+                    rows={4}
                     value={form.message}
                     onChange={e => handleChange('message', e.target.value)}
-                    className="luxury-input w-full rounded-xl px-5 py-4 text-sm resize-none"
+                    className="luxury-input w-full rounded-lg px-4 py-3 text-sm resize-none"
                   />
                 </FormField>
 
                 {/* Submit */}
                 <button
                   onClick={handleSubmit}
-                  className="mt-2 w-full flex items-center justify-center gap-3 py-4 rounded-lg font-body font-medium tracking-widest text-sm uppercase transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+                  className="mt-1 w-full flex items-center justify-center gap-3 py-3.5 rounded-lg font-body font-medium tracking-widest text-xs sm:text-sm uppercase transition-all duration-300 hover:scale-[1.01] active:scale-[0.99]"
                   style={{
                     background: 'linear-gradient(135deg, #c9650a 0%, #e07820 50%, #f5a623 100%)',
                     backgroundSize: '200% auto',
@@ -279,14 +279,14 @@ function FormField({ label, error, children }) {
 
 function ContactInfoCard({ icon: Icon, label, value, href, external }) {
   const Inner = (
-    <div className="flex items-start gap-4 p-5 rounded-lg transition-all duration-300 group"
+    <div className="flex items-start gap-3.5 p-3.5 sm:p-4 rounded-xl transition-all duration-300 group"
       style={{
         background: 'rgba(255,255,255,0.02)',
         border: '1px solid rgba(224,120,32,0.1)',
       }}
       onMouseEnter={e => {
         e.currentTarget.style.background = 'rgba(224,120,32,0.04)'
-        e.currentTarget.style.borderColor = 'rgba(224,120,32,0.2)'
+        e.currentTarget.style.borderColor = 'rgba(224,120,32,0.22)'
       }}
       onMouseLeave={e => {
         e.currentTarget.style.background = 'rgba(255,255,255,0.02)'
@@ -295,11 +295,11 @@ function ContactInfoCard({ icon: Icon, label, value, href, external }) {
     >
       <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
         style={{ background: 'rgba(224,120,32,0.08)', border: '1px solid rgba(224,120,32,0.15)' }}>
-        <Icon size={16} style={{ color: '#e07820' }} className="transition-colors" />
+        <Icon size={15} style={{ color: '#e07820' }} className="transition-colors" />
       </div>
-      <div>
-        <div className="font-mono text-[9px] tracking-[0.35em] uppercase mb-1" style={{ color: 'rgba(224,120,32,0.4)' }}>{label}</div>
-        <div className="font-body font-light text-white/55 text-sm leading-relaxed group-hover:text-white/75 transition-colors">
+      <div className="min-w-0 flex-1">
+        <div className="font-mono text-[9px] tracking-[0.3em] uppercase mb-0.5" style={{ color: 'rgba(224,120,32,0.45)' }}>{label}</div>
+        <div className="font-body font-light text-white/60 text-[13px] sm:text-sm leading-snug group-hover:text-white/80 transition-colors break-words">
           {value}
         </div>
       </div>

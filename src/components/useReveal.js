@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-export function useReveal(threshold = 0.15) {
+export function useReveal(threshold = 0.08) {
   const ref = useRef(null)
   const [visible, setVisible] = useState(false)
 
