@@ -1,0 +1,256 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --blue-primary: #e07820;
+  --blue-light: #f5a623;
+  --blue-bright: #ffd97e;
+  --navy-dark: #0f0c02;
+  --navy-mid: #120e03;
+  --navy-soft: #111f3a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #0f0c02;
+  color: #e8e8e8;
+  font-family: 'Raleway', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #120e03;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #e07820, #f5a623);
+  border-radius: 10px;
+}
+
+/* Blue text gradient utility */
+.gold-text {
+  background: linear-gradient(135deg, #c9650a 0%, #e07820 30%, #f5a623 55%, #ffd97e 70%, #e07820 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+.gold-text-static {
+  background: linear-gradient(135deg, #c9650a 0%, #e07820 40%, #f5a623 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glassmorphism base */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(224, 120, 32, 0.12);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(224, 120, 32, 0.25);
+}
+
+/* Blue border */
+.blue-border {
+  border: 1px solid rgba(224, 120, 32, 0.25);
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* Glow effects */
+.blue-glow {
+  box-shadow: 0 0 20px rgba(224, 120, 32, 0.2), 0 0 60px rgba(224, 120, 32, 0.05);
+}
+
+.blue-glow-hover:hover {
+  box-shadow: 0 0 30px rgba(224, 120, 32, 0.4), 0 0 80px rgba(224, 120, 32, 0.15);
+  transition: box-shadow 0.4s ease;
+}
+
+/* Animated gradient border */
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #e07820, #f5a623, #e07820);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Section padding */
+.section-padding {
+  padding: 6rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding: 8rem 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding: 10rem 5rem;
+  }
+}
+
+/* Particle dots */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,102,255,0.6) 0%, transparent 70%);
+  animation: float 8s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.3; }
+  33% { transform: translateY(-30px) translateX(10px); opacity: 0.6; }
+  66% { transform: translateY(-15px) translateX(-10px); opacity: 0.4; }
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Pulsing glow animation for hero heading */
+@keyframes palatineGlow {
+  from {
+    filter: drop-shadow(0 0 10px rgba(0, 102, 255, 0.3))
+            drop-shadow(0 0 25px rgba(59, 130, 246, 0.15));
+  }
+  to {
+    filter: drop-shadow(0 0 20px rgba(0, 102, 255, 0.5))
+            drop-shadow(0 0 45px rgba(59, 130, 246, 0.3))
+            drop-shadow(0 0 80px rgba(0, 102, 255, 0.15));
+  }
+}
+
+/* Input styles */
+.luxury-input {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(0,102,255,0.2);
+  color: #e8e8e8;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.3s ease;
+}
+.luxury-input:focus {
+  outline: none;
+  border-color: rgba(0,102,255,0.6);
+  background: rgba(0,102,255,0.08);
+  box-shadow: 0 0 0 1px rgba(0,102,255,0.2), 0 0 20px rgba(0,102,255,0.15);
+}
+.luxury-input::placeholder {
+  color: rgba(232,232,232,0.3);
+}
+.luxury-input option {
+  background: #120e03;
+  color: #e8e8e8;
+}
+
+/* Canvas styles */
+canvas {
+  opacity: 0.75 !important;
+}
+
+/* Navigation link styles */
+.nav-link {
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+/* Stat labels */
+.stat-label {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+/* Hero section overflow and scroll indicator fixes */
+.hero, .hero-section, section:first-of-type, [class*="hero"] {
+  overflow: visible !important;
+  position: relative;
+  padding-bottom: 80px;
+}
+
+/* Scroll indicator styling */
+.scroll-down, .scroll-indicator, button[class*="scroll"] {
+  position: absolute !important;
+  z-index: 25 !important;
+  pointer-events: auto;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(59, 130, 246, 0.8) !important;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-shadow: 0 0 15px rgba(0, 102, 255, 0.3);
+  margin-top: 30px;
+  margin-bottom: 20px;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Scroll arrow/chevron icon styling */
+.scroll-down svg, .scroll-indicator svg,
+.scroll-down i, .scroll-indicator i {
+  color: rgba(59, 130, 246, 0.7) !important;
+  font-size: 1.2rem;
+}
+
+/* Stats section z-index and spacing */
+.stats, .stats-bar, .stats-section, [class*="stats"] {
+  position: relative;
+  z-index: 5;
+  margin-top: 40px;
+}
